@@ -1,9 +1,9 @@
-! Checksum: wlSf4U9ZmxYYIywdAaJCBQ
-! Diff-Path: ../patches/17/17-s-1793970743-3600.patch
+! Checksum: tnGtPfNtH/t1shQS8a35Mw
+! Diff-Path: ../patches/17/17-s-1794996709-3600.patch
 ! Title: AdGuard URL Tracking filter
 ! Description: Filter that enhances privacy by removing tracking parameters from URLs.
-! Version: 2.0.14.80
-! TimeUpdated: 2026-11-06T13:09:15+00:00
+! Version: 2.0.14.87
+! TimeUpdated: 2026-11-18T10:09:15+00:00
 ! Expires: 5 days (update frequency)
 ! Homepage: https://github.com/AdguardTeam/AdGuardFilters
 ! License: https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE
@@ -538,6 +538,21 @@ $removeparam=tduid
 ! Good: ||example.org^$removeparam=cx
 ! Bad: ||example.org^$xmlhttprequest,redirect=noopvast-3.0 (for instance, should be in specific.txt)
 !
+! flugladen.de booking
+||flugladen.de/checkout/metalanding$removeparam=subch
+||flugladen.de/checkout/metalanding$removeparam=flow
+||flugladen.de/checkout/metalanding$removeparam=upsell
+||flugladen.de/checkout/metalanding$removeparam=ecmp
+||flugladen.de/checkout/metalanding$removeparam=cmp
+||flugladen.de/checkout/metalanding$removeparam=af
+||flugladen.de/checkout/metalanding$removeparam=ci
+! https://github.com/AdguardTeam/AdguardFilters/issues/246953
+||speedtest.ru^$removeparam=from
+! zhihu.com
+||zhihu.com^$removeparam=share_code
+||zhihu.com^$removeparam=utm_psn
+! check24.de searching for article
+||check24.de/suche/?q$removeparam=source
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246385
 ||euronews.com^$removeparam=webPushId
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246067
@@ -642,8 +657,6 @@ $removeparam=tduid
 ||oita-press.co.jp^$removeparam=yh
 ! https://github.com/AdguardTeam/AdguardFilters/issues/241759
 ||eiga.com^$removeparam=cid
-! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-18457419
-||instagram.com^$removeparam=click_source
 ! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-18440787
 ||yahoo.com^$removeparam=src
 ! https://github.com/AdguardTeam/AdguardFilters/issues/241634
@@ -1428,7 +1441,6 @@ $removeparam=xmt,domain=threads.com|threads.net
 ||airvpn.org^$removeparam=referred_by
 ! protonvpn.com, proton.me
 ||protonvpn.com^$removeparam=url_id
-||protonvpn.com^$removeparam=plan
 ||protonvpn.com^$removeparam=ref
 ||go.getproton.me^$removeparam=aff_c
 ! https://github.com/AdguardTeam/AdguardFilters/issues/216723
@@ -2143,8 +2155,12 @@ $removeparam=from,domain=doujinnomori.com|shinshi-manga.net|echiman.com|dojin-na
 ||slickdeals.net/*&sdtrk=$removeparam=sdtrk
 ! https://github.com/AdguardTeam/AdguardFilters/issues/167158
 ||beacon-recommend.tower.jp^$removeparam=tracking_id
+!
+! https://github.com/AdguardTeam/AdguardFilters/issues/246147
+||kinopoisk.ru^$removeparam=socialAlias
 ! https://github.com/AdguardTeam/AdguardFilters/issues/166502
 ||kinopoisk.ru^$removeparam=from_block
+!
 ! https://github.com/AdguardTeam/AdguardFilters/issues/166917
 ||bizhint.jp^$removeparam=trcd
 ! https://github.com/AdguardTeam/AdguardFilters/issues/166582
@@ -3399,10 +3415,25 @@ $removeparam=a_aid,domain=expressvpn.com|vpnarea.com|wook.pt|affiliate.privatevp
 ! kohls.com - counter
 ||kohls.com^$removeparam=CID
 ! instagram.com - share tracking
+||instagram.com^$removeparam=igsi
+||instagram.com^$removeparam=ndid
+||instagram.com^$removeparam=dlrf
+||instagram.com^$removeparam=psln
+||instagram.com^$removeparam=cplk
+||instagram.com^$removeparam=rpxt
+||instagram.com^$removeparam=srtk
+||instagram.com^$removeparam=obrf
+||instagram.com^$removeparam=xtok
+||instagram.com^$removeparam=mdxt
+||instagram.com^$removeparam=exln
+||instagram.com^$removeparam=vrfl
 ||instagram.com^$removeparam=stkn
 ||instagram.com^$removeparam=ig_rid
 ||instagram.com^$removeparam=igsh
 $removeparam=igshid,domain=instagram.com|threads.com|threads.net
+! https://github.com/DandelionSprout/adfilt/discussions/163#discussioncomment-18457419
+||instagram.com^$removeparam=click_source
+!
 ! https://github.com/AdguardTeam/AdguardFilters/issues/89768
 ||mediamarkt.com.tr^$removeparam=rbtc
 ! https://github.com/AdguardTeam/AdguardFilters/issues/90055
@@ -3533,7 +3564,6 @@ $removeparam=search_domain,domain=ya.ru|yandex.*
 ||google.*/search$removeparam=sca_esv
 ||google.*/search$removeparam=sclient
 ||google.*/search$removeparam=ved
-||google.*/search$removeparam=oq
 ||google.*/search$removeparam=oe
 ||google.*/websearch$removeparam=visit_id
 ||google.*/search$removeparam=sa
